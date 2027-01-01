@@ -9,7 +9,7 @@ Full-stack SaaS operations dashboard featuring analytics KPIs, user/role managem
 
 ## Milestone Roadmap
 - [x] M1: FastAPI backend scaffold with health check, Pydantic schemas, and seeded users/metrics/invoices
-- [ ] M2: pytest suite covering analytics summary, user CRUD, and billing filters
+- [x] M2: pytest suite covering analytics summary, user CRUD, and billing filters
 - [ ] M3: Next.js dashboard layout with sidebar, KPI cards, and dark theme tokens
 - [ ] M4: Revenue & active-users chart view connected to FastAPI
 - [ ] M5: User & role management table with search and status toggle

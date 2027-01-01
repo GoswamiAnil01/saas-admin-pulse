@@ -1,5 +1,6 @@
 from enum import Enum
-from pydantic import BaseModel
+from typing import Optional
+from pydantic import BaseModel, Field
 
 
 class UserRole(str, Enum):
@@ -27,6 +28,21 @@ class AdminUser(BaseModel):
     role: UserRole
     status: UserStatus
     plan: str
+
+
+class AdminUserCreate(BaseModel):
+    name: str = Field(..., min_length=1, max_length=100)
+    email: str = Field(..., min_length=3, max_length=160)
+    role: UserRole = UserRole.member
+    status: UserStatus = UserStatus.invited
+    plan: str = Field(default="Starter", min_length=1, max_length=40)
+
+
+class AdminUserUpdate(BaseModel):
+    name: Optional[str] = Field(default=None, min_length=1, max_length=100)
+    role: Optional[UserRole] = None
+    status: Optional[UserStatus] = None
+    plan: Optional[str] = Field(default=None, min_length=1, max_length=40)
 
 
 class Invoice(BaseModel):
